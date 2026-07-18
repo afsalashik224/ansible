@@ -1,0 +1,9 @@
+---
+- hosts: local
+  become: yes
+
+  tasks:
+    - name: Copy Welcome File
+      copy:
+        src: welcome.txt
+        dest: /tmp/welcome.txt

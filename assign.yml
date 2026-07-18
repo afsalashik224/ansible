@@ -1,0 +1,39 @@
+---
+- hosts: local
+  become: yes
+
+  tasks:
+    - name: Install packages
+      apt:
+        name:
+          - nginx
+          - git
+          - curl
+        state: present
+        update_cache: yes
+
+    - name: Create student1
+      user:
+        name: student1
+        state: present
+
+    - name: Create student2
+      user:
+        name: student2
+        state: present
+
+    - name: Create student3
+      user:
+        name: student3
+        state: present
+
+    - name: Create student info file
+      copy:
+        content: "Cloud & DevOps Internship\n"
+        dest: /tmp/student-info.txt
+
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes

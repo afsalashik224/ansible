@@ -1,0 +1,10 @@
+---
+- hosts: local
+  become: yes
+
+  tasks:
+    - name: Start Nginx
+      service:
+        name: nginx
+        state: stopped
+

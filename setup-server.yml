@@ -1,0 +1,31 @@
+---
+- hosts: local
+
+  become: yes
+
+  tasks:
+
+  - name: Install Packages
+    apt:
+      name:
+        - nginx
+        - git
+        - curl
+        - tree
+      state: present
+      update_cache: yes
+
+  - name: Create Intern User
+    user:
+      name: intern
+      state: present
+
+  - name: Create Company File
+    copy:
+      content: "Welcome to DevOps Internship"
+      dest: /opt/company.txt
+
+  - name: Start Nginx
+    service:
+      name: nginx
+      state: started
